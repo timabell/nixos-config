@@ -17,6 +17,7 @@
     delta
     disk-hog-backup
     dos2unix
+    dig
     emote
     fastfetch
     file
@@ -29,6 +30,7 @@
     gitui
     hashdeep
     htop
+    inetutils
     iotop
     jq
     kdiff3
