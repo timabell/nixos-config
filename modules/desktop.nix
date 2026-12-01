@@ -44,6 +44,8 @@
     preferences."mail.shell.checkDefaultClient" = false;
   };
 
+  programs.openvpn3.enable = true;
+
   environment.systemPackages = with pkgs; [
     android-tools
     audacity

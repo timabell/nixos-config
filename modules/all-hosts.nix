@@ -55,6 +55,7 @@
     tmux
     tree
     vscode
+    viddy
     vim
     wget
     xclip
