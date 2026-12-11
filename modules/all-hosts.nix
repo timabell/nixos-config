@@ -65,6 +65,18 @@
     zsh
   ];
 
+  # On-access scanning of /home with auto-updated definitions.
+  # The module also installs the clamav package.
+  services.clamav = {
+    daemon.enable = true;
+    daemon.settings = {
+      OnAccessIncludePath = "/home";
+      OnAccessExcludeUname = "clamav";
+    };
+    clamonacc.enable = true;
+    updater.enable = true;
+  };
+
   programs.firefox = {
     enable = true;
     # Native window title bar instead of tabs drawn in it.

@@ -45,7 +45,6 @@
     usbutils # lsusb
     powertop
     smartmontools
-    clamav
     v4l-utils
     ffmpeg
     mplayer
