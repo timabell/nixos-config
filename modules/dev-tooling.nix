@@ -14,6 +14,16 @@
       "vscode"
     ];
 
+  # Rider 2026.2.4 is flagged insecure (CVE-2026-111497, Brotli decoder
+  # overflow in the bundled .NET runtime) in both stable and unstable, so
+  # nixpkgs refuses to evaluate it. JetBrains fixed it in 2026.3; the
+  # nixpkgs bump (PR #593357) isn't merged yet. Permitted until then.
+  # Pinned to the exact version so this stops matching once a fixed
+  # version lands - then delete it.
+  # https://github.com/NixOS/nixpkgs/issues/590447
+  # https://github.com/NixOS/nixpkgs/pull/593357
+  nixpkgs.config.permittedInsecurePackages = [ "rider-2026.2.4" ];
+
   environment.systemPackages = with pkgs; [
     # build toolchain
     azure-cli
