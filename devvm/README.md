@@ -202,6 +202,54 @@ On a NixOS host the libvirt NSS module (`modules/libvirt.nix`) resolves
 Useful when the SPICE clipboard is being flaky, or for running long
 commands from a host terminal where paste already works.
 
+### Remote desktop (RDP) from another machine
+
+For using the VM's desktop when you're away from the VM host, such as
+for browsing dev servers on the VM's `localhost`. The VM runs xrdp,
+reachable only through an SSH tunnel via the VM host. The RDP port is
+closed in the VM's firewall and the VM stays off the tailnet.
+
+On the VM host, find the VM's IP (it's on libvirt's NAT network, so
+it's only reachable from the host):
+
+```
+virsh -c qemu:///system domifaddr devvm
+```
+
+On the client, in `~/.ssh/config`, with `<vm-host>` as the VM host's
+name as you already ssh to it (e.g. over tailscale) and `<vm-ip>` the
+address from above:
+
+```
+Host devvm
+  HostName <vm-ip>
+  ProxyJump <vm-host>
+  LocalForward 3389 localhost:3389
+```
+
+Your client's key authenticates to the VM end to end through the jump;
+`ssh-copy-id devvm` from the client once. No agent forwarding needed.
+
+Then:
+
+```
+ssh -N devvm
+```
+
+and point an RDP client (Remmina, on fleet hosts) at `localhost:3389`.
+Save username `tim` and the VM password in the connection profile. With
+them, xrdp logs straight in to an Xorg session; without them (or if
+they're wrong) xrdp shows its own "Session: Xorg" login form, which
+fails without saying why.
+
+xrdp starts a new XFCE session rather than attaching to the console
+one. Log out of the console (virt-viewer) session first; two XFCE
+sessions for the same user tend to fight.
+
+The IP comes from libvirt's DHCP and can change. If it does, re-run
+`domifaddr` and update `HostName`. On a NixOS VM host the libvirt NSS
+module resolves `devvm` itself, so `HostName` can be left out.
+
 ### Per-project dev shells (node, dotnet, rust, …)
 
 The VM has `direnv` + `nix-direnv` wired into zsh. Per-project runtime

@@ -159,6 +159,27 @@
   # mosh in from the host; also opens its UDP ports in the firewall.
   programs.mosh.enable = true;
 
+  # RDP desktop for working away from the VM host, e.g. browsing dev
+  # servers on localhost without forwarding each port. SPICE (the local
+  # console) suffers on high-latency links; RDP copes much better.
+  # The port stays shut in the firewall: the only way in is an SSH
+  # tunnel through the VM host (`ssh -L 3389:localhost:3389 devvm`, see
+  # devvm/README.md), so the VM never joins the tailnet and nothing new
+  # is exposed beyond sshd. xrdp starts its own XFCE session rather
+  # than attaching to the console's, so log out of the console first.
+  services.xrdp = {
+    enable = true;
+    defaultWindowManager = "xfce4-session";
+    openFirewall = false;
+    # The NixOS module sends xrdp's and sesman's logs to /dev/null with
+    # syslog off, leaving failed connections undiagnosable. Route them to
+    # the journal: `journalctl -t xrdp -t xrdp-sesman`.
+    extraConfDirCommands = ''
+      substituteInPlace $out/xrdp.ini $out/sesman.ini \
+        --replace-fail "EnableSyslog=false" "EnableSyslog=true"
+    '';
+  };
+
   # fonts
   fonts.packages = with pkgs; [ jetbrains-mono ];
 
