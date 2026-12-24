@@ -49,5 +49,6 @@
     ffmpeg
     mplayer
     guvcview
+    hplip # hp-toolbox
   ];
 }
