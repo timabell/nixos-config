@@ -20,4 +20,11 @@
   programs.zsh.enable = true;
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
+  boot.kernel.sysctl = {
+    # increase inotify limits for IDEs, syncthing, guard, etc.
+    "fs.inotify.max_user_instances" = 524288;
+    "fs.inotify.max_user_watches" = 524288;
+    "kernel.io_uring_disabled" = 1;
+  };
 }

@@ -1,5 +1,11 @@
 { pkgs, ... }:
 
+# Support for the machine's own hardware, common to every bare-metal
+# host: radios, firmware updates, input devices, power, and tools for
+# inspecting the hardware. External devices like printers live in their
+# own modules. Bare metal only — the dev VM has no real devices.
+# Per-machine quirks (kernel modules, swap) belong in hosts/<name>.nix.
+
 {
   # bluetooth
   hardware.bluetooth = {
@@ -15,27 +21,8 @@
     daemonSettings.DisabledPlugins = [ "uefi_dbx" ];
   };
 
-  # printing (HP)
-  services.printing = {
-    enable = true;
-    drivers = [ pkgs.hplip ];
-  };
-
   # logitech device manager
   hardware.logitech.wireless.enable = true;
-
-  # increase inotify limits for IDEs, syncthing, guard, etc.
-  boot.kernel.sysctl = {
-    "fs.inotify.max_user_instances" = 524288;
-    "fs.inotify.max_user_watches" = 524288;
-    "kernel.io_uring_disabled" = 1;
-  };
-
-  # gpg agent with pinentry for ssh sessions
-  programs.gnupg.agent = {
-    enable = true;
-    pinentryPackage = pkgs.pinentry-gtk2;
-  };
 
   # power management
   services.power-profiles-daemon.enable = true;
@@ -46,9 +33,6 @@
     powertop
     smartmontools
     v4l-utils
-    ffmpeg
-    mplayer
     guvcview
-    hplip # hp-toolbox
   ];
 }

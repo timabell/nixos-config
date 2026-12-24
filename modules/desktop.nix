@@ -46,6 +46,12 @@
 
   programs.openvpn3.enable = true;
 
+  # gpg agent with pinentry for ssh sessions
+  programs.gnupg.agent = {
+    enable = true;
+    pinentryPackage = pkgs.pinentry-gtk2;
+  };
+
   environment.systemPackages = with pkgs; [
     android-tools
     audacity
@@ -53,6 +59,7 @@
     clamtk
     dia
     digikam
+    ffmpeg
     gimp
     gnome-system-monitor
     gpxsee
@@ -64,6 +71,7 @@
     ksnip
     libreoffice
     maestral
+    mplayer
     obsidian
     obs-studio
     pdfarranger

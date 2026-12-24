@@ -16,6 +16,7 @@
     ./desktop.nix
     ./networking.nix
     ./hardware.nix
+    ./printing.nix
     ./sandbox
   ];
 }
