@@ -198,12 +198,16 @@ in
         fi
       '') spiceValues));
 
-  # Set just ksnip's save folder; it owns the rest of ksnip.conf. Qt merges
-  # on save, so this survives ksnip writing the file.
+  # Set just the ksnip keys we care about; it owns the rest of ksnip.conf. Qt
+  # merges on save, so these survive ksnip writing the file.
+  # PromptSaveBeforeExit=false: screenshots are mostly copy-paste-and-forget,
+  # so don't nag "save changes?" when closing the window.
   home.activation.ksnipSaveDir = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     run mkdir -p "$HOME/tmp/ksnip" "$HOME/.config/ksnip"
     run ${pkgs.crudini}/bin/crudini --set "$HOME/.config/ksnip/ksnip.conf" \
       Application SaveDirectory "$HOME/tmp/ksnip"
+    run ${pkgs.crudini}/bin/crudini --set "$HOME/.config/ksnip/ksnip.conf" \
+      Application PromptSaveBeforeExit false
   '';
 
   # Third-party applets go in ~/.local/share, not systemPackages, or their
