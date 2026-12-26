@@ -5,7 +5,19 @@
 
 set -euo pipefail
 
-# Non-root defaults to qemu:///session, which runs as you and can't read the system images dir.
+# Define the VM on the system libvirt connection, not the per-user
+# qemu:///session that non-root virsh/virt-install default to. A session VM
+# runs qemu as you, which rules out this setup:
+# - DISK lives in /var/lib/libvirt/images, which your user can't read.
+# - --network network=default is libvirt's NAT network (virbr0 bridge +
+#   dnsmasq DHCP/DNS). Creating bridges needs root, so it only exists on
+#   qemu:///system. Session VMs get user-mode networking (passt/slirp), where
+#   the host can't reach the guest by IP, and SSH/RDP to the VM rely on that
+#   (devvm/README.md).
+# - `virsh autostart` only starts a VM at host boot on the system connection.
+# The catch: every virsh/virt-viewer call needs -c qemu:///system (or this
+# env var), or devvm looks like it doesn't exist. See README "Start, stop and
+# list from the CLI".
 export LIBVIRT_DEFAULT_URI=qemu:///system
 
 # --- adjust these for your host ---

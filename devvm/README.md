@@ -105,12 +105,30 @@ devvm/create.sh
 Memory, CPU count and disk path are variables at the top of
 `devvm/define.sh`.
 
-Open the console with `virt-viewer devvm`, or find `devvm` in
-virt-manager.
+Open the console with `virt-viewer -c qemu:///system devvm`, or find
+`devvm` in virt-manager.
 
 After editing `define.sh`, run `devvm/apply-changes.sh` (keeps the
 disk). For a fresh disk, run
 `devvm/delete.sh --disk` then `devvm/create.sh`.
+
+### Start, stop and list from the CLI
+
+The VM is defined on the system libvirt connection (`qemu:///system`).
+As a non-root user, `virsh` and `virt-viewer` default to the per-user
+`qemu:///session` connection, where `devvm` doesn't exist, so pass `-c`
+(or `export LIBVIRT_DEFAULT_URI=qemu:///system`, as the scripts here do):
+
+```
+virsh -c qemu:///system list --all          # list defined VMs (incl. shut off)
+virsh -c qemu:///system start devvm
+virt-viewer -c qemu:///system devvm         # graphical console
+virsh -c qemu:///system shutdown devvm      # clean ACPI shutdown
+virsh -c qemu:///system destroy devvm       # hard power-off (disk untouched)
+virsh -c qemu:///system autostart devvm     # start with the host
+```
+
+Plain `virsh list` (no `--all`) shows only running VMs.
 
 ### First boot of the bare image
 
