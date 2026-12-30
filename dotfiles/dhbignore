@@ -1,0 +1,36 @@
+# ignore anywhere
+.cache/
+.thumbnails/
+
+# ignore at root of source only
+/.asdf
+/.dbus
+/.dropbox
+/.gvs
+/.hplip
+/.java
+/.local/share/Trash/
+/.local/share/JetBrains/
+/.local/share/NuGet/
+/.local/state/syncthing/
+/.npm
+/.nuget
+/VirtalBox VMs
+/docker
+/no-sync
+/.microsoft/usersecrets
+/.cargo
+/.local/share/mise
+/.gradle
+
+# ignore flatpack installs
+/.var/app
+
+# ignore Virtual disk images anywhere
+*.vdi
+
+
+# This is ~/tmp not actually /tmp
+/tmp
+
+/Android/Sdk

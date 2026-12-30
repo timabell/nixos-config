@@ -265,6 +265,7 @@ in
   home.file.".vimrc".source = ../dotfiles/vim/vimrc;
   home.file.".gvimrc".source = ../dotfiles/vim/gvimrc;
   home.file.".vimbundle".source = ../dotfiles/vim/vimbundle;
+  home.file.".dhbignore".source = ../dotfiles/dhbignore;
 
   # --- tig ---
 
