@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798331686,
-        "narHash": "sha256-WzTDuhDRr00J6XF9py2OLBPY7Wo6PveAi+0FswRQ77M=",
+        "lastModified": 1798639993,
+        "narHash": "sha256-eY7B//uurMwlTsiU3jiJm2vVHBTSRY6jjBOSKy3BOl4=",
         "owner": "timabell",
         "repo": "disk-hog-backup",
-        "rev": "9ad87e7e1c3930150c857e2788fc6370b94e5935",
+        "rev": "4e0a00cd52baab455c5cbeb9d432a693ae021637",
         "type": "github"
       },
       "original": {
