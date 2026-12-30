@@ -22,6 +22,7 @@
 /.cargo
 /.local/share/mise
 /.gradle
+/.config/syncthing/index-v2/
 
 # ignore flatpack installs
 /.var/app
